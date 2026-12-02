@@ -1,0 +1,23 @@
+from flask import Flask, request, jsonify
+import sys
+
+app = Flask(__name__)
+
+@app.route('/api/greet', methods=['POST'])
+def greet():
+    data = request.get_json() or request.form
+    name = data.get('name', '訪客')
+    return jsonify({"message": f"你好，{name}"})
+
+if __name__ == '__main__':
+    print("--- Flask 伺服器正在啟動 ---")
+    app.run(debug=True, port=5000)
+
+
+print("=== 程式開始執行了 ===")
+print(f"目前的 Python 版本是: {sys.version}")
+
+try:
+    print("成功偵測到 Flask 模組！")
+except ImportError:
+    print("錯誤：你還沒有安裝 Flask，請去 CMD 輸入 pip install flask")
